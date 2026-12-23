@@ -205,3 +205,179 @@ All 228 numerical tests passed at 80 decimal digits of working precision.
 The computational verification supports the derived series, integral, recurrence, and derivative-sign identities.
 
 The analytical arguments, rather than the finite numerical tests, establish the general mathematical results over their stated domains.
+
+
+## k-Digamma Asymptotic Expansion and Remainder Estimate — Relation (26)
+
+### 1. Asymptotic expansion
+
+The k-digamma function satisfies
+
+\[
+\psi_k(x)=\frac{\ln k}{k}+\frac{1}{k}\psi(x/k).
+\]
+
+Using the classical asymptotic expansion of the digamma function, we obtain
+
+\[
+\boxed{
+\psi_k(x)\sim
+\frac{\ln x}{k}-\frac{1}{2x}
+-\sum_{n=1}^{\infty}
+\frac{k^{2n-1}B_{2n}}{2n\,x^{2n}},
+\qquad x\to\infty.
+}
+\tag{26}
+\]
+
+Here \(B_{2n}\) denotes the Bernoulli numbers.
+
+### 2. Exact remainder representation
+
+After truncating the expansion after N Bernoulli terms, write
+
+\[
+\psi_k(x)=S_{N,k}(x)+R_{N,k}(x),
+\]
+
+where
+
+\[
+S_{N,k}(x)=
+\frac{\ln x}{k}-\frac{1}{2x}
+-\sum_{n=1}^{N}
+\frac{k^{2n-1}B_{2n}}{2n\,x^{2n}}.
+\]
+
+The classical Binet integral representation gives
+
+\[
+r_N(z)=
+\frac{2(-1)^{N+1}}{z^{2N}}
+\int_0^\infty
+\frac{t^{2N+1}}
+{(t^2+z^2)(e^{2\pi t}-1)}\,dt,
+\]
+
+with
+
+\[
+R_{N,k}(x)=\frac{1}{k}r_N(x/k).
+\]
+
+Consequently,
+
+\[
+\boxed{
+\operatorname{sgn}R_{N,k}(x)=(-1)^{N+1}.
+}
+\]
+
+### 3. Explicit remainder bound
+
+Since
+
+\[
+t^2+z^2>z^2 \qquad (t>0,\ z>0),
+\]
+
+we have
+
+\[
+|r_N(z)|
+<
+\frac{2}{z^{2N+2}}
+\int_0^\infty
+\frac{t^{2N+1}}{e^{2\pi t}-1}\,dt.
+\]
+
+Using the Bose integral and the Bernoulli-number identity,
+
+\[
+2\int_0^\infty
+\frac{t^{2N+1}}{e^{2\pi t}-1}\,dt
+=
+\frac{|B_{2N+2}|}{2N+2},
+\]
+
+we obtain
+
+\[
+|r_N(z)|
+<
+\frac{|B_{2N+2}|}{(2N+2)z^{2N+2}}.
+\]
+
+Therefore, after applying the k-scaling,
+
+\[
+\boxed{
+|R_{N,k}(x)|
+<
+\frac{|B_{2N+2}|k^{2N+1}}
+{(2N+2)x^{2N+2}},
+\qquad x,k>0.
+}
+\]
+
+### 4. First-order explicit inequalities
+
+For N = 1, the remainder is positive and satisfies
+
+\[
+0<R_{1,k}(x)<\frac{k^3}{120x^4}.
+\]
+
+Hence,
+
+\[
+\boxed{
+\frac{\ln x}{k}-\frac{1}{2x}-\frac{k}{12x^2}
+<
+\psi_k(x)
+<
+\frac{\ln x}{k}-\frac{1}{2x}
+-\frac{k}{12x^2}+\frac{k^3}{120x^4}.
+}
+\]
+
+### 5. Numerical verification
+
+The script `verify_k_digamma_asymptotic.py` was executed using mpmath with 80 decimal digits of working precision.
+
+The verification covered:
+
+- k = 0.5, 1, 2, 5.
+- z = x/k = 2, 5, 10, 20.
+- Truncation orders N = 1, 2, 3, 4.
+
+Results:
+
+| Verification | Result |
+|---|---:|
+| Total test cases | 64 |
+| Passed | 64 |
+| Failed | 0 |
+| Remainder sign | PASS |
+| Theoretical upper bound | PASS |
+
+**Conclusion:** All 64 numerical tests passed. The computed remainders have the predicted alternating signs and satisfy the explicit theoretical upper bound in every tested case.
+
+The numerical verification supports the analytical remainder estimate; it does not replace its proof.
+
+### 6. Graphical verification of the asymptotic remainder
+
+The script `plot_k_digamma_asymptotic.py` generates a comparison between the actual absolute remainder and its theoretical upper bound for \(k=1\), over \(2\leq z=x/k\leq20\), for truncation orders \(N=1,2,3,4\).
+
+The resulting figure is saved as:
+
+`figures/k_digamma_asymptotic_remainder.png`
+
+The vertical axis is logarithmic to display the rapid decay of the remainders. For each truncation order, the actual remainder curve lies below its corresponding theoretical upper-bound curve.
+
+The graph illustrates two important features:
+
+1. The absolute remainder decreases rapidly as \(z\) increases.
+2. Increasing the truncation order substantially reduces the remainder over the displayed interval.
+
+This graphical comparison complements the analytical remainder estimate and the 64 successful high-precision numerical tests.
