@@ -186,3 +186,114 @@ The verification script completed successfully:
 **31/31 numerical tests passed at 80 decimal digits.**
 
 This completes the initial computational verification stage of the k-Gamma project.
+
+
+## 8. Asymptotic Expansion and Remainder Verification
+
+The asymptotic expansion of the logarithm of the k-Gamma function is
+
+\[
+\begin{aligned}
+\ln\Gamma_k(x)\sim {}&
+\frac12\ln\left(\frac{2\pi}{k}\right)
++\left(\frac{x}{k}-\frac12\right)\ln x
+-\frac{x}{k}\\
+&+\sum_{n=1}^{\infty}
+\frac{k^{2n-1}B_{2n}}
+{2n(2n-1)x^{2n-1}},
+\qquad x\to\infty,
+\end{aligned}
+\]
+
+where \(B_{2n}\) denotes the Bernoulli numbers.
+
+### 8.1 Exact remainder properties
+
+After truncation at \(N\) Bernoulli terms, write
+
+\[
+\ln\Gamma_k(x)=S_{N,k}(x)+R_{N,k}(x),
+\]
+
+where \(S_{N,k}(x)\) denotes the truncated expansion.
+
+The Binet integral representation and the integral remainder formula for the arctangent give
+
+\[
+\operatorname{sgn}R_{N,k}(x)=(-1)^N
+\]
+
+and
+
+\[
+|R_{N,k}(x)|
+<
+\frac{|B_{2N+2}|k^{2N+1}}
+{(2N+2)(2N+1)x^{2N+1}},
+\qquad x,k>0.
+\]
+
+These are analytical remainder properties, not merely numerical observations.
+
+### 8.2 Numerical verification
+
+A separate high-precision verification script was implemented:
+
+`k_gamma/verify_k_gamma_asymptotic.py`
+
+The script compares the exact logarithm, evaluated using the classical log-Gamma function and the scaling identity, with the truncated asymptotic expansion.
+
+Verification parameters:
+
+- Working precision: 80 decimal digits.
+- Numerical library: mpmath 1.3.0.
+- \(k\in\{0.5,1,2,5\}\).
+- \(x/k\in\{2,5,10,20\}\).
+- Truncation orders: \(N=1,2,3,4\).
+
+The tests check both the predicted sign and the strict upper bound for every computed remainder.
+
+### 8.3 Numerical results
+
+| Test | Number | Result |
+|---|---:|---|
+| Remainder sign | 64 | PASS |
+| Remainder upper bound | 64 | PASS |
+| **Combined cases** | **64** | **64/64 PASS** |
+
+No failed cases were reported.
+
+### 8.4 Conclusion
+
+The numerical experiments agree with the analytical remainder formula for all tested parameters and truncation orders.
+
+The results provide high-precision computational corroboration of the asymptotic expansion and its remainder estimates. They do not replace the analytical proof.
+
+
+### 8.5 Graphical verification
+
+The figure
+
+`figures/k_gamma_asymptotic_remainder.png`
+
+compares the actual absolute remainder with its theoretical upper bound for
+
+\[
+k=1,\qquad 2\leq x/k\leq20,
+\]
+
+and truncation orders
+
+\[
+N\in\{1,2,3,4\}.
+\]
+
+The vertical axes use logarithmic scales.
+
+The plots illustrate that:
+
+1. The actual absolute remainder remains below the theoretical upper bound.
+2. Both quantities decrease as \(x/k\) increases.
+3. Higher truncation orders produce substantially smaller remainders over the displayed interval.
+
+The figure provides a graphical illustration of the analytically established remainder estimate.
